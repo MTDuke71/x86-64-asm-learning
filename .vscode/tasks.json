@@ -1,0 +1,176 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "assemble",
+      "type": "shell",
+      "command": "ml",
+      "args": [
+        "/c",
+        "/Fo${workspaceFolder}/build/${fileBasenameNoExtension}.obj",
+        "${file}"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "link",
+      "type": "shell",
+      "command": "link",
+      "args": [
+        "/SUBSYSTEM:WINDOWS",
+        "/LIBPATH:C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\um\\x86",
+        "/OUT:${workspaceFolder}/build/${fileBasenameNoExtension}.exe",
+        "${workspaceFolder}/build/${fileBasenameNoExtension}.obj",
+        "user32.lib",
+        "kernel32.lib"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "dependsOn": "assemble"
+    },
+    {
+      "label": "build-and-run",
+      "type": "shell",
+      "command": "${workspaceFolder}/build/${fileBasenameNoExtension}.exe",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "dependsOn": "link"
+    },
+    {
+      "label": "assemble-64",
+      "type": "shell",
+      "command": "ml64",
+      "args": [
+        "/c",
+        "/Fo${workspaceFolder}/build/${fileBasenameNoExtension}.obj",
+        "${file}"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "link-64",
+      "type": "shell",
+      "command": "link",
+      "args": [
+        "/SUBSYSTEM:CONSOLE",
+        "/LIBPATH:C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\um\\x64",
+        "/OUT:${workspaceFolder}/build/${fileBasenameNoExtension}.exe",
+        "${workspaceFolder}/build/${fileBasenameNoExtension}.obj",
+        "kernel32.lib"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "dependsOn": "assemble-64"
+    },
+    {
+      "label": "build-and-run-64",
+      "type": "shell",
+      "command": "${workspaceFolder}/build/${fileBasenameNoExtension}.exe",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "dependsOn": "link-64"
+    },
+    {
+      "label": "hello-assemble-64",
+      "type": "shell",
+      "command": "ml64",
+      "args": [
+        "/c",
+        "/Fo${workspaceFolder}/build/hello.obj",
+        "${workspaceFolder}/src/hello.asm"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "hello-link-64",
+      "type": "shell",
+      "command": "link",
+      "args": [
+        "/SUBSYSTEM:WINDOWS",
+        "/ENTRY:mainCRTStartup",
+        "/LIBPATH:C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\um\\x64",
+        "/OUT:${workspaceFolder}/build/hello.exe",
+        "${workspaceFolder}/build/hello.obj",
+        "user32.lib",
+        "kernel32.lib"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "dependsOn": "hello-assemble-64"
+    },
+    {
+      "label": "hello-build-and-run-64",
+      "type": "shell",
+      "command": "${workspaceFolder}/build/hello.exe",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "dependsOn": "hello-link-64"
+    }
+  ]
+}
