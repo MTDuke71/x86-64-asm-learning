@@ -1,0 +1,30 @@
+# Build output
+build/
+
+# Binary/object artifacts
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.idb
+
+# VS / MSVC temporary files
+*.tlog
+*.lastbuildstate
+*.cache
+*.suo
+*.user
+*.VC.db
+*.VC.opendb
+*.ipch
+
+# Logs
+*.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
